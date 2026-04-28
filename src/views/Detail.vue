@@ -51,7 +51,7 @@
 
         <div class="note-meta">
           <span class="meta-item">
-            <el-icon><View /></el-icon>
+            <el-icon><MoreFilled /></el-icon>
             <span>{{ formatNumber(note.likes + note.comments) }} 浏览</span>
           </span>
           <span class="meta-item">{{ note.createdAt }}</span>
@@ -76,7 +76,7 @@
             <p class="comment-content">{{ comment.content }}</p>
             <div class="comment-actions">
               <span class="action-btn" @click="likeComment(comment)">
-                <el-icon :class="{ liked: comment.isLiked }"><Heart /></el-icon>
+                <el-icon :class="{ liked: comment.isLiked }"><StarFilled /></el-icon>
                 <span>{{ comment.likes }}</span>
               </span>
               <span class="action-btn" @click="replyTo(comment)">
@@ -98,14 +98,14 @@
     </div>
 
     <div class="empty-state" v-else>
-      <el-icon class="empty-icon"><Document /></el-icon>
+      <el-icon class="empty-icon"><MoreFilled /></el-icon>
       <p class="empty-text">笔记不存在或已被删除</p>
     </div>
 
     <footer class="detail-footer">
       <div class="footer-actions">
         <span class="action-item" :class="{ active: note.isLiked }" @click="toggleLike">
-          <el-icon><HeartFilled /></el-icon>
+          <el-icon><StarFilled /></el-icon>
           <span>{{ formatNumber(note?.likes || 0) }}</span>
         </span>
         <span class="action-item" :class="{ active: note.isCollected }" @click="toggleCollect">
@@ -183,9 +183,8 @@
 import { ref, computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { 
-  ArrowLeft, Share, MoreFilled, HeartFilled, StarFilled, 
-  ChatDotRound, View, Document, ChatLineRound,
-  WeChat, Weibo, QqChun, Download
+  ArrowLeft, MoreFilled, StarFilled, 
+  ChatDotRound
 } from '@element-plus/icons-vue'
 import { notes, comments as mockComments } from '@/data/mockData'
 import { ElMessage, ElMessageBox } from 'element-plus'
@@ -203,11 +202,11 @@ const selectedReason = ref('')
 const reportDetail = ref('')
 
 const shareOptions = [
-  { name: '微信好友', icon: WeChat, color: '#07C160' },
-  { name: '朋友圈', icon: ChatLineRound, color: '#07C160' },
-  { name: '微博', icon: Weibo, color: '#E6162D' },
-  { name: 'QQ', icon: QqChun, color: '#12B7F5' },
-  { name: '保存图片', icon: Download, color: '#909399' }
+  { name: '微信好友', icon: ChatDotRound, color: '#07C160' },
+  { name: '朋友圈', icon: ChatDotRound, color: '#07C160' },
+  { name: '微博', icon: ChatDotRound, color: '#E6162D' },
+  { name: 'QQ', icon: ChatDotRound, color: '#12B7F5' },
+  { name: '保存图片', icon: MoreFilled, color: '#909399' }
 ]
 
 const reportReasons = [

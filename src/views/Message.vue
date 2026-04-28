@@ -32,7 +32,7 @@
       <div v-if="activeTab === 'notification'" class="notification-list">
         <div class="notification-group">
           <div class="group-title">
-            <el-icon><Bell /></el-icon>
+            <el-icon><StarFilled /></el-icon>
             <span>赞与收藏</span>
           </div>
           <div 
@@ -158,7 +158,7 @@
 import { ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { 
-  Bell, ChatDotRound, UserFilled, CircleCloseFilled 
+  ChatDotRound, UserFilled, Close, StarFilled 
 } from '@element-plus/icons-vue'
 import { messages, chatList, notes } from '@/data/mockData'
 import BottomNav from '@/components/BottomNav.vue'

@@ -216,7 +216,7 @@ import {
   ArrowLeft, Plus, Close, Location, ArrowRight, 
   View, User, Lock,
   Food, CoffeeCup, Camera, 
-  ShoppingBag, Dish, Star, House, MoreFilled
+  ShoppingBag, Dish, StarFilled, House, MoreFilled
 } from '@element-plus/icons-vue'
 import { categories } from '@/data/mockData'
 import { ElMessage } from 'element-plus'
@@ -261,7 +261,7 @@ const iconMap = {
   'ShoppingBag': ShoppingBag,
   'Location': Location,
   'Dish': Dish,
-  'Star': Star,
+  'StarFilled': StarFilled,
   'House': House,
   'MoreFilled': MoreFilled
 }

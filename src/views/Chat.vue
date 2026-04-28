@@ -60,7 +60,7 @@
     <div class="chat-input-area">
       <div class="input-actions">
         <el-icon class="action-icon" @click="toggleEmoji"><Plus /></el-icon>
-        <el-icon class="action-icon" @click="handleVoice"><Microphone /></el-icon>
+        <el-icon class="action-icon" @click="handleVoice"><Plus /></el-icon>
       </div>
       <div class="input-wrapper">
         <input 
@@ -70,7 +70,7 @@
           @keyup.enter="sendMessage"
           ref="inputRef"
         >
-        <el-icon v-if="inputText" class="emoji-icon" @click="toggleEmoji"><FaceSmile /></el-icon>
+        <el-icon v-if="inputText" class="emoji-icon" @click="toggleEmoji"><ChatDotRound /></el-icon>
       </div>
       <el-button 
         type="primary" 
@@ -102,7 +102,7 @@
 import { ref, computed, onMounted, nextTick, watch } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { 
-  ArrowLeft, MoreFilled, Plus, Microphone, FaceSmile 
+  ArrowLeft, MoreFilled, Plus, Microphone, ChatDotRound 
 } from '@element-plus/icons-vue'
 import { chatList, chatMessages, getCurrentUser, users } from '@/data/mockData'
 

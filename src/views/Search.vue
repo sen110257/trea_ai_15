@@ -15,7 +15,7 @@
             ref="searchInput"
             autofocus
           >
-          <el-icon v-if="searchKeyword" class="clear-icon" @click="clearSearch"><CircleCloseFilled /></el-icon>
+          <el-icon v-if="searchKeyword" class="clear-icon" @click="clearSearch"><Close /></el-icon>
         </div>
         <el-button type="primary" size="small" @click="handleSearch">搜索</el-button>
       </div>
@@ -42,7 +42,7 @@
       <div class="hot-section">
         <div class="section-header">
           <span class="section-title">
-            <el-icon><TrendCharts /></el-icon>
+            <el-icon><StarFilled /></el-icon>
             热门搜索
           </span>
         </div>
@@ -136,7 +136,7 @@
                   <img class="avatar" :src="note.user.avatar" :alt="note.user.username">
                   <span class="username">{{ note.user.username }}</span>
                   <span class="likes">
-                    <el-icon><HeartFilled /></el-icon>
+                    <el-icon><StarFilled /></el-icon>
                     {{ note.likes }}
                   </span>
                 </div>
@@ -194,10 +194,10 @@
 import { ref, computed, onMounted, watch } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { 
-  ArrowLeft, Search, CircleCloseFilled, Delete,
-  TrendCharts, ArrowDown, HeartFilled,
+  ArrowLeft, Search, Close, Delete,
+  StarFilled,
   Food, CoffeeCup, Camera, 
-  ShoppingBag, Location, Dish, Star, House, MoreFilled
+  ShoppingBag, Location, Dish, House, MoreFilled
 } from '@element-plus/icons-vue'
 import { categories, notes, users } from '@/data/mockData'
 import BottomNav from '@/components/BottomNav.vue'
@@ -226,7 +226,7 @@ const iconMap = {
   'ShoppingBag': ShoppingBag,
   'Location': Location,
   'Dish': Dish,
-  'Star': Star,
+  'StarFilled': StarFilled,
   'House': House,
   'MoreFilled': MoreFilled
 }
