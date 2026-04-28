@@ -118,7 +118,7 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { 
   Search, ChatDotRound, 
@@ -126,7 +126,7 @@ import {
   ShoppingBag, Location, Dish, 
   StarFilled, House, MoreFilled 
 } from '@element-plus/icons-vue'
-import { categories, notes } from '@/data/mockData'
+import { categories, getAllNotes } from '@/data/mockData'
 import BottomNav from '@/components/BottomNav.vue'
 
 const router = useRouter()
@@ -134,6 +134,7 @@ const activeFilter = ref('hot')
 const loading = ref(false)
 const hasMore = ref(true)
 const displayNotes = ref([])
+const notesData = ref([])
 
 const iconMap = {
   'Food': Food,
@@ -148,7 +149,7 @@ const iconMap = {
 }
 
 const filteredNotes = computed(() => {
-  let result = [...notes]
+  let result = [...notesData.value]
   if (activeFilter.value === 'hot') {
     result.sort((a, b) => b.likes - a.likes)
   } else if (activeFilter.value === 'new') {
@@ -156,6 +157,10 @@ const filteredNotes = computed(() => {
   }
   return result
 })
+
+const loadNotes = () => {
+  notesData.value = getAllNotes()
+}
 
 const getIconName = (iconName) => {
   return iconMap[iconName] || MoreFilled
@@ -192,6 +197,10 @@ const loadMore = () => {
     hasMore.value = false
   }, 1500)
 }
+
+onMounted(() => {
+  loadNotes()
+})
 </script>
 
 <style scoped>

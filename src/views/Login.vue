@@ -29,7 +29,7 @@
         <el-form :model="formData" :rules="rules" ref="formRef" class="form-content">
           <el-form-item prop="username">
             <div class="input-wrapper">
-              <el-icon class="input-icon"><User /></el-icon>
+              <el-icon class="input-icon"><UserFilled /></el-icon>
               <input 
                 type="text" 
                 v-model="formData.username" 
@@ -41,7 +41,7 @@
 
           <el-form-item prop="password">
             <div class="input-wrapper">
-              <el-icon class="input-icon"><Lock /></el-icon>
+              <el-icon class="input-icon"><MoreFilled /></el-icon>
               <input 
                 :type="showPassword ? 'text' : 'password'" 
                 v-model="formData.password" 
@@ -52,7 +52,7 @@
                 class="password-toggle" 
                 @click="showPassword = !showPassword"
               >
-                <component :is="showPassword ? View : Hide" />
+                <component :is="showPassword ? MoreFilled : Close" />
               </el-icon>
             </div>
           </el-form-item>
@@ -86,7 +86,7 @@
         <div class="social-login">
           <div class="social-item" @click="handleSocialLogin('wechat')">
             <div class="social-icon" style="background: #07C160">
-              <el-icon><ChatLineRound /></el-icon>
+              <el-icon><ChatDotRound /></el-icon>
             </div>
             <span class="social-name">微信</span>
           </div>
@@ -140,8 +140,8 @@
 import { ref, reactive } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { 
-  ArrowLeft, Camera, User, Lock, 
-  View, Hide, ChatLineRound, ChatDotRound 
+  ArrowLeft, Camera, UserFilled, 
+  Close, ChatDotRound, MoreFilled 
 } from '@element-plus/icons-vue'
 import { login } from '@/data/mockData'
 import { ElMessage } from 'element-plus'
