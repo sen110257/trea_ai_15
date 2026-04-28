@@ -49,7 +49,7 @@
               <span class="post-time">{{ note.createdAt }}</span>
               <div class="post-stats">
                 <span class="stat">
-                  <el-icon><Heart /></el-icon>
+                  <el-icon><StarFilled /></el-icon>
                   {{ note.likes }}
                 </span>
                 <span class="stat">
@@ -57,7 +57,7 @@
                   {{ note.comments }}
                 </span>
                 <span class="stat">
-                  <el-icon><Star /></el-icon>
+                  <el-icon><StarFilled /></el-icon>
                   {{ note.collections }}
                 </span>
               </div>
@@ -72,7 +72,7 @@
       </div>
 
       <div class="empty-state" v-else>
-        <el-icon class="empty-icon"><Document /></el-icon>
+        <el-icon class="empty-icon"><MoreFilled /></el-icon>
         <p class="empty-text">还没有发布内容</p>
         <el-button type="primary" @click="goPublish">去发布</el-button>
       </div>
@@ -84,7 +84,7 @@
 import { ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { 
-  ArrowLeft, MoreFilled, Heart, ChatDotRound, Star, Document 
+  ArrowLeft, MoreFilled, ChatDotRound, StarFilled, Document 
 } from '@element-plus/icons-vue'
 import { notes } from '@/data/mockData'
 import { ElMessage, ElMessageBox } from 'element-plus'

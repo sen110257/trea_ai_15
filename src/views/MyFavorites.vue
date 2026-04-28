@@ -56,7 +56,7 @@
                 <span class="item-time">{{ note.createdAt.split(' ')[0] }}</span>
                 <div class="item-stats">
                   <span class="stat">
-                    <el-icon><Heart /></el-icon>
+                    <el-icon><StarFilled /></el-icon>
                     {{ note.likes }}
                   </span>
                 </div>
@@ -67,7 +67,7 @@
       </div>
 
       <div class="empty-state" v-else>
-        <el-icon class="empty-icon"><Star /></el-icon>
+        <el-icon class="empty-icon"><StarFilled /></el-icon>
         <p class="empty-text">还没有收藏内容</p>
         <p class="empty-subtext">去发现更多有趣的内容吧</p>
         <el-button type="primary" @click="goHome">去发现</el-button>
@@ -94,7 +94,7 @@
 import { ref, computed, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { 
-  ArrowLeft, Star, Heart 
+  ArrowLeft, StarFilled 
 } from '@element-plus/icons-vue'
 import { notes } from '@/data/mockData'
 import { ElMessage, ElMessageBox } from 'element-plus'

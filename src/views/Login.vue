@@ -92,13 +92,13 @@
           </div>
           <div class="social-item" @click="handleSocialLogin('qq')">
             <div class="social-icon" style="background: #12B7F5">
-              <el-icon><QqChun /></el-icon>
+              <el-icon><ChatDotRound /></el-icon>
             </div>
             <span class="social-name">QQ</span>
           </div>
           <div class="social-item" @click="handleSocialLogin('weibo')">
             <div class="social-icon" style="background: #E6162D">
-              <el-icon><Weibo /></el-icon>
+              <el-icon><ChatDotRound /></el-icon>
             </div>
             <span class="social-name">微博</span>
           </div>
@@ -141,7 +141,7 @@ import { ref, reactive } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { 
   ArrowLeft, Camera, User, Lock, 
-  View, Hide, ChatLineRound, QqChun, Weibo 
+  View, Hide, ChatLineRound, ChatDotRound 
 } from '@element-plus/icons-vue'
 import { login } from '@/data/mockData'
 import { ElMessage } from 'element-plus'

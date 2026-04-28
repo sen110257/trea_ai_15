@@ -67,7 +67,7 @@
           :class="{ active: activeTab === 'likes' }"
           @click="activeTab = 'likes'"
         >
-          <el-icon><HeartFilled /></el-icon>
+          <el-icon><StarFilled /></el-icon>
           <span>赞过</span>
         </div>
       </div>
@@ -90,7 +90,7 @@
               <div class="note-overlay">
                 <div class="note-stats">
                   <span class="stat-item">
-                    <el-icon><Heart /></el-icon>
+                    <el-icon><StarFilled /></el-icon>
                     <span>{{ note.likes }}</span>
                   </span>
                 </div>
@@ -122,7 +122,7 @@
               <div class="note-overlay">
                 <div class="note-stats">
                   <span class="stat-item">
-                    <el-icon><Heart /></el-icon>
+                    <el-icon><StarFilled /></el-icon>
                     <span>{{ note.likes }}</span>
                   </span>
                 </div>
@@ -132,7 +132,7 @@
         </div>
 
         <div class="empty-state" v-if="myCollects.length === 0">
-          <el-icon class="empty-icon"><Star /></el-icon>
+          <el-icon class="empty-icon"><StarFilled /></el-icon>
           <p class="empty-text">还没有收藏内容</p>
           <el-button type="primary" @click="goHome" v-if="isLoggedIn">去发现</el-button>
         </div>
@@ -154,7 +154,7 @@
               <div class="note-overlay">
                 <div class="note-stats">
                   <span class="stat-item">
-                    <el-icon><Heart /></el-icon>
+                    <el-icon><StarFilled /></el-icon>
                     <span>{{ note.likes }}</span>
                   </span>
                 </div>
@@ -164,7 +164,7 @@
         </div>
 
         <div class="empty-state" v-if="myLikes.length === 0">
-          <el-icon class="empty-icon"><Heart /></el-icon>
+          <el-icon class="empty-icon"><StarFilled /></el-icon>
           <p class="empty-text">还没有赞过内容</p>
           <el-button type="primary" @click="goHome" v-if="isLoggedIn">去发现</el-button>
         </div>
@@ -186,14 +186,14 @@
         </div>
         <div class="setting-item" @click="goMyFavorites">
           <div class="setting-left">
-            <el-icon class="setting-icon" style="color: #FFD93D"><Star /></el-icon>
+            <el-icon class="setting-icon" style="color: #FFD93D"><StarFilled /></el-icon>
             <span class="setting-label">我的收藏</span>
           </div>
           <el-icon class="setting-arrow"><ArrowRight /></el-icon>
         </div>
         <div class="setting-item" @click="goHistory">
           <div class="setting-left">
-            <el-icon class="setting-icon" style="color: #42A5F5"><Clock /></el-icon>
+            <el-icon class="setting-icon" style="color: #42A5F5"><Plus /></el-icon>
             <span class="setting-label">浏览历史</span>
           </div>
           <el-icon class="setting-arrow"><ArrowRight /></el-icon>
@@ -220,9 +220,8 @@
 import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { 
-  Edit, PictureFilled, StarFilled, HeartFilled,
-  Picture, Star, Heart, Setting, Document, 
-  Clock, ArrowRight, UserFilled 
+  StarFilled,
+  ArrowRight, UserFilled, Plus, Close, MoreFilled
 } from '@element-plus/icons-vue'
 import { notes, getCurrentUser, isLoggedIn as checkLoggedIn, logout } from '@/data/mockData'
 import BottomNav from '@/components/BottomNav.vue'

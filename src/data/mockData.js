@@ -6,7 +6,7 @@ export const categories = [
   { id: 5, name: '逛街购物', icon: 'ShoppingBag', color: '#AB47BC' },
   { id: 6, name: '旅行游玩', icon: 'Location', color: '#42A5F5' },
   { id: 7, name: '健身运动', icon: 'Dish', color: '#66BB6A' },
-  { id: 8, name: '美妆护肤', icon: 'Star', color: '#FFCA28' },
+  { id: 8, name: '美妆护肤', icon: 'StarFilled', color: '#FFCA28' },
   { id: 9, name: '家居生活', icon: 'House', color: '#26A69A' },
   { id: 10, name: '更多', icon: 'MoreFilled', color: '#78909C' }
 ]

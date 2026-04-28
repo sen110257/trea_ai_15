@@ -123,7 +123,7 @@
           <el-form :model="formData" :rules="rules2" ref="formRef2" label-position="top">
             <el-form-item label="用户名" prop="username">
               <div class="input-wrapper">
-                <el-icon class="input-icon"><EditPen /></el-icon>
+                <el-icon class="input-icon"><User /></el-icon>
                 <input 
                   type="text" 
                   v-model="formData.username" 
@@ -192,7 +192,7 @@
 
         <div v-else class="step-content animate-fadeInUp success-content">
           <div class="success-icon animate-float">
-            <el-icon><CircleCheckFilled /></el-icon>
+            <el-icon><StarFilled /></el-icon>
           </div>
           <h2 class="success-title">注册成功！</h2>
           <p class="success-subtitle">欢迎加入探店种草社区</p>
@@ -218,8 +218,7 @@ import { ref, reactive } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { 
   ArrowLeft, Check, User, Message, Lock, 
-  View, Hide, EditPen, Male, Female,
-  CircleCheckFilled 
+  View, Hide, StarFilled
 } from '@element-plus/icons-vue'
 import { register } from '@/data/mockData'
 import { ElMessage } from 'element-plus'

@@ -62,7 +62,7 @@
               readonly
               :class="{ placeholder: !formData.birthday }"
             >
-            <el-icon class="arrow-icon"><Calendar /></el-icon>
+            <el-icon class="arrow-icon"><ArrowLeft /></el-icon>
           </div>
         </el-form-item>
 

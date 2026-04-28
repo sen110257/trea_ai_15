@@ -92,7 +92,7 @@
               </div>
               <div class="note-stats">
                 <span class="stat-item" :class="{ liked: note.isLiked }">
-                  <el-icon><HeartFilled /></el-icon>
+                  <el-icon><StarFilled /></el-icon>
                   <span>{{ formatNumber(note.likes) }}</span>
                 </span>
                 <span class="stat-item">
@@ -121,10 +121,10 @@
 import { ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { 
-  Search, HeartFilled, ChatDotRound, 
+  Search, ChatDotRound, 
   Food, CoffeeCup, Camera, 
   ShoppingBag, Location, Dish, 
-  Star, House, MoreFilled 
+  StarFilled, House, MoreFilled 
 } from '@element-plus/icons-vue'
 import { categories, notes } from '@/data/mockData'
 import BottomNav from '@/components/BottomNav.vue'
@@ -142,7 +142,7 @@ const iconMap = {
   'ShoppingBag': ShoppingBag,
   'Location': Location,
   'Dish': Dish,
-  'Star': Star,
+  'StarFilled': StarFilled,
   'House': House,
   'MoreFilled': MoreFilled
 }
