@@ -197,7 +197,7 @@
 import { ref, reactive, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { 
-  ArrowLeft, Camera, Calendar, Location, 
+  ArrowLeft, Camera, Location, 
   Plus, Close 
 } from '@element-plus/icons-vue'
 import { getCurrentUser, saveCurrentUser, logout } from '@/data/mockData'

@@ -25,7 +25,7 @@
       <div class="history-section" v-if="searchHistory.length > 0">
         <div class="section-header">
           <span class="section-title">搜索历史</span>
-          <el-icon class="clear-btn" @click="clearHistory"><Delete /></el-icon>
+          <el-icon class="clear-btn" @click="clearHistory"><Close /></el-icon>
         </div>
         <div class="history-tags">
           <span 
@@ -101,7 +101,7 @@
         <el-dropdown @command="handleSort">
           <span class="sort-btn">
             {{ sortLabel }}
-            <el-icon><ArrowDown /></el-icon>
+            <el-icon><MoreFilled /></el-icon>
           </span>
           <template #dropdown>
             <el-dropdown-menu>
@@ -194,12 +194,12 @@
 import { ref, computed, onMounted, watch } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { 
-  ArrowLeft, Search, Close, Delete,
+  ArrowLeft, Search, Close,
   StarFilled,
   Food, CoffeeCup, Camera, 
   ShoppingBag, Location, Dish, House, MoreFilled
 } from '@element-plus/icons-vue'
-import { categories, notes, users } from '@/data/mockData'
+import { categories, getAllNotes, users } from '@/data/mockData'
 import BottomNav from '@/components/BottomNav.vue'
 import { ElMessage } from 'element-plus'
 
@@ -212,6 +212,7 @@ const activeFilter = ref('all')
 const sortType = ref('default')
 const searchHistory = ref([])
 const searchInput = ref(null)
+const notesData = ref([])
 
 const hotSearchList = [
   '奶茶店推荐', '周末去哪玩', '网红打卡', '咖啡店',
@@ -240,9 +241,9 @@ const sortLabel = computed(() => {
 })
 
 const filteredNotes = computed(() => {
-  if (!searchKeyword.value && !selectedCategory.value) return notes
+  if (!searchKeyword.value && !selectedCategory.value) return notesData.value
   
-  let result = [...notes]
+  let result = [...notesData.value]
   
   if (selectedCategory.value) {
     result = result.filter(n => n.category?.id === selectedCategory.value.id)
@@ -269,6 +270,10 @@ const filteredNotes = computed(() => {
   
   return result
 })
+
+const loadNotes = () => {
+  notesData.value = getAllNotes()
+}
 
 const filteredUsers = computed(() => {
   if (!searchKeyword.value) return users
@@ -369,6 +374,7 @@ const toggleFollow = (user) => {
 }
 
 onMounted(() => {
+  loadNotes()
   if (route.query.category) {
     const category = categories.find(c => c.id === parseInt(route.query.category))
     if (category) {

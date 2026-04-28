@@ -127,15 +127,15 @@
           <div class="setting-value">
             <el-radio-group v-model="formData.visibility" size="small">
               <el-radio-button value="public">
-                <el-icon><View /></el-icon>
+                <el-icon><MoreFilled /></el-icon>
                 <span>公开</span>
               </el-radio-button>
               <el-radio-button value="friends">
-                <el-icon><User /></el-icon>
+                <el-icon><UserFilled /></el-icon>
                 <span>好友可见</span>
               </el-radio-button>
               <el-radio-button value="private">
-                <el-icon><Lock /></el-icon>
+                <el-icon><StarFilled /></el-icon>
                 <span>仅自己可见</span>
               </el-radio-button>
             </el-radio-group>
@@ -214,11 +214,11 @@ import { ref, reactive } from 'vue'
 import { useRouter } from 'vue-router'
 import { 
   ArrowLeft, Plus, Close, Location, ArrowRight, 
-  View, User, Lock,
+  UserFilled,
   Food, CoffeeCup, Camera, 
   ShoppingBag, Dish, StarFilled, House, MoreFilled
 } from '@element-plus/icons-vue'
-import { categories } from '@/data/mockData'
+import { categories, addNote } from '@/data/mockData'
 import { ElMessage } from 'element-plus'
 
 const router = useRouter()
@@ -227,7 +227,6 @@ const isPublishing = ref(false)
 const showCategoryPicker = ref(false)
 const showLocationPicker = ref(false)
 const showTagInput = ref(false)
-const showMediaPicker = ref(false)
 
 const selectedCategory = ref(null)
 const tempCategory = ref(null)
@@ -239,9 +238,37 @@ const hotTags = [
   '咖啡爱好者', '奶茶控', '穿搭分享', '旅行日记', '好物推荐'
 ]
 
+const randomImagePrompts = [
+  'beautiful cafe interior warm cozy atmosphere',
+  'delicious food dish presentation restaurant',
+  'stunning city skyline night view',
+  'peaceful park garden scenery',
+  'modern shopping mall interior',
+  'cozy bookstore interior bookshelves',
+  'trendy bubble tea shop pink decoration',
+  'romantic restaurant candlelight dinner',
+  'colorful street market local food',
+  'elegant boutique store display'
+]
+
 const mediaList = ref([
   { url: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=beautiful%20cafe%20interior%20warm%20cozy%20atmosphere&image_size=square_hd', type: 'image', name: '示例图片1' }
 ])
+
+const showMediaPicker = () => {
+  if (mediaList.value.length >= 9) {
+    ElMessage.warning('最多只能添加9张图片')
+    return
+  }
+  const randomPrompt = randomImagePrompts[Math.floor(Math.random() * randomImagePrompts.length)]
+  const newImage = {
+    url: `https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=${encodeURIComponent(randomPrompt)}&image_size=square_hd`,
+    type: 'image',
+    name: `图片${mediaList.value.length + 1}`
+  }
+  mediaList.value.push(newImage)
+  ElMessage.success('图片添加成功')
+}
 
 const formData = reactive({
   title: '',
@@ -339,6 +366,17 @@ const handlePublish = () => {
   isPublishing.value = true
   
   setTimeout(() => {
+    const noteData = {
+      title: formData.title.trim(),
+      content: formData.content.trim(),
+      images: mediaList.value.map(m => m.url),
+      category: selectedCategory.value,
+      tags: selectedTags.value,
+      location: formData.location
+    }
+    
+    addNote(noteData)
+    
     isPublishing.value = false
     ElMessage({
       message: '发布成功！',

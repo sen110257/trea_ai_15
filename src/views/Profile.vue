@@ -16,7 +16,7 @@
             <p class="bio" v-else>这个人很懒，什么都没写...</p>
           </div>
           <div class="edit-btn" @click="goEditProfile" v-if="isLoggedIn">
-            <el-icon><Edit /></el-icon>
+            <el-icon><MoreFilled /></el-icon>
           </div>
         </div>
 
@@ -51,7 +51,7 @@
           :class="{ active: activeTab === 'posts' }"
           @click="activeTab = 'posts'"
         >
-          <el-icon><PictureFilled /></el-icon>
+          <el-icon><MoreFilled /></el-icon>
           <span>笔记</span>
         </div>
         <div 
@@ -173,13 +173,13 @@
 
     <div class="settings-section">
       <div class="settings-title">
-        <el-icon><Setting /></el-icon>
+        <el-icon><MoreFilled /></el-icon>
         <span>设置</span>
       </div>
       <div class="settings-list">
         <div class="setting-item" @click="goMyPosts">
           <div class="setting-left">
-            <el-icon class="setting-icon" style="color: #FF6B9D"><Document /></el-icon>
+            <el-icon class="setting-icon" style="color: #FF6B9D"><MoreFilled /></el-icon>
             <span class="setting-label">我的发布</span>
           </div>
           <el-icon class="setting-arrow"><ArrowRight /></el-icon>
@@ -193,14 +193,14 @@
         </div>
         <div class="setting-item" @click="goHistory">
           <div class="setting-left">
-            <el-icon class="setting-icon" style="color: #42A5F5"><Plus /></el-icon>
+            <el-icon class="setting-icon" style="color: #42A5F5"><MoreFilled /></el-icon>
             <span class="setting-label">浏览历史</span>
           </div>
           <el-icon class="setting-arrow"><ArrowRight /></el-icon>
         </div>
         <div class="setting-item" @click="goSettings">
           <div class="setting-left">
-            <el-icon class="setting-icon" style="color: #78909C"><Setting /></el-icon>
+            <el-icon class="setting-icon" style="color: #78909C"><MoreFilled /></el-icon>
             <span class="setting-label">账号设置</span>
           </div>
           <el-icon class="setting-arrow"><ArrowRight /></el-icon>
@@ -223,29 +223,39 @@ import {
   StarFilled,
   ArrowRight, UserFilled, Plus, Close, MoreFilled
 } from '@element-plus/icons-vue'
-import { notes, getCurrentUser, isLoggedIn as checkLoggedIn, logout } from '@/data/mockData'
+import { getMyPosts, getMyCollections, getAllNotes, getCurrentUser, isLoggedIn as checkLoggedIn, logout } from '@/data/mockData'
 import BottomNav from '@/components/BottomNav.vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
 const router = useRouter()
 
 const activeTab = ref('posts')
-const currentUser = ref(null)
+const currentUser = ref({
+  id: 0,
+  username: '未登录用户',
+  avatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=default%20user%20avatar%20placeholder%20simple&image_size=square',
+  bio: '',
+  followers: 0,
+  following: 0,
+  posts: 0
+})
 const isLoggedIn = ref(false)
 
 const myPosts = computed(() => {
   if (!isLoggedIn.value) return []
-  return notes.slice(0, 4)
+  const customPosts = getMyPosts()
+  if (customPosts.length > 0) return customPosts
+  return getAllNotes().slice(0, 4)
 })
 
 const myCollects = computed(() => {
   if (!isLoggedIn.value) return []
-  return notes.filter(n => n.isCollected).slice(0, 3)
+  return getMyCollections()
 })
 
 const myLikes = computed(() => {
   if (!isLoggedIn.value) return []
-  return notes.filter(n => n.isLiked).slice(0, 3)
+  return getAllNotes().filter(n => n.isLiked).slice(0, 3)
 })
 
 const formatNumber = (num) => {

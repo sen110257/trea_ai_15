@@ -20,7 +20,7 @@
         <div class="step-item" :class="{ active: currentStep >= 1, done: currentStep > 1 }">
           <div class="step-circle">
             <span v-if="currentStep <= 1">1</span>
-            <el-icon v-else><Check /></el-icon>
+            <el-icon v-else><StarFilled /></el-icon>
           </div>
           <span class="step-text">基本信息</span>
         </div>
@@ -28,7 +28,7 @@
         <div class="step-item" :class="{ active: currentStep >= 2, done: currentStep > 2 }">
           <div class="step-circle">
             <span v-if="currentStep <= 2">2</span>
-            <el-icon v-else><Check /></el-icon>
+            <el-icon v-else><StarFilled /></el-icon>
           </div>
           <span class="step-text">完善资料</span>
         </div>
@@ -46,7 +46,7 @@
           <el-form :model="formData" :rules="rules1" ref="formRef1" label-position="top">
             <el-form-item label="手机号/邮箱" prop="account">
               <div class="input-wrapper">
-                <el-icon class="input-icon"><User /></el-icon>
+                <el-icon class="input-icon"><UserFilled /></el-icon>
                 <input 
                   type="text" 
                   v-model="formData.account" 
@@ -58,7 +58,7 @@
 
             <el-form-item label="验证码" prop="code">
               <div class="input-wrapper">
-                <el-icon class="input-icon"><Message /></el-icon>
+                <el-icon class="input-icon"><ChatDotRound /></el-icon>
                 <input 
                   type="text" 
                   v-model="formData.code" 
@@ -73,7 +73,7 @@
 
             <el-form-item label="设置密码" prop="password">
               <div class="input-wrapper">
-                <el-icon class="input-icon"><Lock /></el-icon>
+                <el-icon class="input-icon"><MoreFilled /></el-icon>
                 <input 
                   :type="showPassword ? 'text' : 'password'" 
                   v-model="formData.password" 
@@ -84,7 +84,7 @@
                   class="password-toggle" 
                   @click="showPassword = !showPassword"
                 >
-                  <component :is="showPassword ? View : Hide" />
+                  <component :is="showPassword ? MoreFilled : Close" />
                 </el-icon>
               </div>
               <p class="input-hint">密码需要6-20位，包含字母和数字</p>
@@ -92,7 +92,7 @@
 
             <el-form-item label="确认密码" prop="confirmPassword">
               <div class="input-wrapper">
-                <el-icon class="input-icon"><Lock /></el-icon>
+                <el-icon class="input-icon"><MoreFilled /></el-icon>
                 <input 
                   :type="showConfirmPassword ? 'text' : 'password'" 
                   v-model="formData.confirmPassword" 
@@ -103,7 +103,7 @@
                   class="password-toggle" 
                   @click="showConfirmPassword = !showConfirmPassword"
                 >
-                  <component :is="showConfirmPassword ? View : Hide" />
+                  <component :is="showConfirmPassword ? MoreFilled : Close" />
                 </el-icon>
               </div>
             </el-form-item>
@@ -123,7 +123,7 @@
           <el-form :model="formData" :rules="rules2" ref="formRef2" label-position="top">
             <el-form-item label="用户名" prop="username">
               <div class="input-wrapper">
-                <el-icon class="input-icon"><User /></el-icon>
+                <el-icon class="input-icon"><UserFilled /></el-icon>
                 <input 
                   type="text" 
                   v-model="formData.username" 
@@ -217,8 +217,8 @@
 import { ref, reactive } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { 
-  ArrowLeft, Check, User, Message, Lock, 
-  View, Hide, StarFilled
+  ArrowLeft, UserFilled, ChatDotRound, 
+  Close, StarFilled, MoreFilled
 } from '@element-plus/icons-vue'
 import { register } from '@/data/mockData'
 import { ElMessage } from 'element-plus'

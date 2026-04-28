@@ -102,7 +102,7 @@
 import { ref, computed, onMounted, nextTick, watch } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { 
-  ArrowLeft, MoreFilled, Plus, Microphone, ChatDotRound 
+  ArrowLeft, MoreFilled, Plus, ChatDotRound 
 } from '@element-plus/icons-vue'
 import { chatList, chatMessages, getCurrentUser, users } from '@/data/mockData'
 

@@ -84,7 +84,7 @@
 import { ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { 
-  ArrowLeft, MoreFilled, ChatDotRound, StarFilled, Document 
+  ArrowLeft, MoreFilled, ChatDotRound, StarFilled 
 } from '@element-plus/icons-vue'
 import { notes } from '@/data/mockData'
 import { ElMessage, ElMessageBox } from 'element-plus'

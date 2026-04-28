@@ -399,3 +399,103 @@ export const register = (username, password, email) => {
   saveCurrentUser(user)
   return user
 }
+
+const defaultNotes = [...notes]
+
+const getCustomNotes = () => {
+  const saved = localStorage.getItem('customNotes')
+  return saved ? JSON.parse(saved) : []
+}
+
+const saveCustomNotes = (customNotesList) => {
+  localStorage.setItem('customNotes', JSON.stringify(customNotesList))
+}
+
+export const getAllNotes = () => {
+  const customNotes = getCustomNotes()
+  return [...customNotes, ...defaultNotes]
+}
+
+export const getNoteById = (id) => {
+  const customNotes = getCustomNotes()
+  const customNote = customNotes.find(n => n.id === parseInt(id) || n.id === id)
+  if (customNote) return customNote
+  return defaultNotes.find(n => n.id === parseInt(id))
+}
+
+export const addNote = (noteData) => {
+  const customNotes = getCustomNotes()
+  const currentUser = getCurrentUser()
+  const newNote = {
+    id: Date.now(),
+    title: noteData.title,
+    content: noteData.content,
+    images: noteData.images || [],
+    user: currentUser,
+    category: noteData.category || categories[0],
+    likes: 0,
+    comments: 0,
+    collections: 0,
+    shares: 0,
+    isLiked: false,
+    isCollected: false,
+    createdAt: new Date().toLocaleString('zh-CN', {
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit'
+    }).replace(/\//g, '-'),
+    tags: noteData.tags || [],
+    location: noteData.location || ''
+  }
+  customNotes.unshift(newNote)
+  saveCustomNotes(customNotes)
+  return newNote
+}
+
+export const updateNote = (id, updates) => {
+  const customNotes = getCustomNotes()
+  const index = customNotes.findIndex(n => n.id === parseInt(id) || n.id === id)
+  if (index > -1) {
+    customNotes[index] = { ...customNotes[index], ...updates }
+    saveCustomNotes(customNotes)
+    return customNotes[index]
+  }
+  return null
+}
+
+export const toggleLike = (noteId) => {
+  const customNotes = getCustomNotes()
+  const index = customNotes.findIndex(n => n.id === parseInt(noteId) || n.id === noteId)
+  if (index > -1) {
+    customNotes[index].isLiked = !customNotes[index].isLiked
+    customNotes[index].likes += customNotes[index].isLiked ? 1 : -1
+    saveCustomNotes(customNotes)
+    return customNotes[index]
+  }
+  return null
+}
+
+export const toggleCollect = (noteId) => {
+  const customNotes = getCustomNotes()
+  const index = customNotes.findIndex(n => n.id === parseInt(noteId) || n.id === noteId)
+  if (index > -1) {
+    customNotes[index].isCollected = !customNotes[index].isCollected
+    customNotes[index].collections += customNotes[index].isCollected ? 1 : -1
+    saveCustomNotes(customNotes)
+    return customNotes[index]
+  }
+  return null
+}
+
+export const getMyPosts = () => {
+  const currentUser = getCurrentUser()
+  const customNotes = getCustomNotes()
+  return customNotes.filter(n => n.user.id === currentUser.id)
+}
+
+export const getMyCollections = () => {
+  const customNotes = getCustomNotes()
+  return customNotes.filter(n => n.isCollected)
+}

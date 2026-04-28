@@ -5,7 +5,7 @@
         <el-icon><ArrowLeft /></el-icon>
       </div>
       <div class="header-right">
-        <el-icon class="header-icon" @click="handleShare"><Share /></el-icon>
+        <el-icon class="header-icon" @click="handleShare"><MoreFilled /></el-icon>
         <el-icon class="header-icon" @click="handleMore"><MoreFilled /></el-icon>
       </div>
     </header>
@@ -102,19 +102,19 @@
       <p class="empty-text">笔记不存在或已被删除</p>
     </div>
 
-    <footer class="detail-footer">
+    <footer class="detail-footer" v-if="note">
       <div class="footer-actions">
         <span class="action-item" :class="{ active: note.isLiked }" @click="toggleLike">
           <el-icon><StarFilled /></el-icon>
-          <span>{{ formatNumber(note?.likes || 0) }}</span>
+          <span>{{ formatNumber(note.likes || 0) }}</span>
         </span>
         <span class="action-item" :class="{ active: note.isCollected }" @click="toggleCollect">
           <el-icon><StarFilled /></el-icon>
-          <span>{{ formatNumber(note?.collections || 0) }}</span>
+          <span>{{ formatNumber(note.collections || 0) }}</span>
         </span>
         <span class="action-item" @click="handleShare">
-          <el-icon><Share /></el-icon>
-          <span>{{ formatNumber(note?.shares || 0) }}</span>
+          <el-icon><MoreFilled /></el-icon>
+          <span>{{ formatNumber(note.shares || 0) }}</span>
         </span>
       </div>
       <div class="comment-input-wrapper" @click="focusComment">
@@ -186,7 +186,7 @@ import {
   ArrowLeft, MoreFilled, StarFilled, 
   ChatDotRound
 } from '@element-plus/icons-vue'
-import { notes, comments as mockComments } from '@/data/mockData'
+import { getNoteById, comments as mockComments } from '@/data/mockData'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
 const route = useRoute()
@@ -302,13 +302,19 @@ const submitReport = () => {
   showReportModal.value = false
 }
 
-onMounted(() => {
+const loadNote = () => {
   const id = route.params.id
-  const foundNote = notes.find(n => n.id === parseInt(id))
+  const foundNote = getNoteById(id)
   if (foundNote) {
     note.value = { ...foundNote }
     comments.value = [...mockComments]
+  } else {
+    note.value = null
   }
+}
+
+onMounted(() => {
+  loadNote()
 })
 </script>
 
